@@ -1,14 +1,37 @@
-# ContextMail
+<h1 align="center">ContextMail</h1>
 
-**Email intelligence that tells you what to handle first, and shows you why.**
+<h3 align="center">Hybrid RAG-Powered Email Intelligence &amp; Action Prioritization System</h3>
 
-ContextMail reads an inbox, finds the actual requests hidden inside emails, and ranks them by deadline, urgency, recency and email type. Every task is backed by an exact quote from the email, and every ranking comes with plain-language reasons instead of opaque High/Medium/Low labels. You can also ask the inbox questions and get answers that cite the emails they came from.
+<p align="center">
+  Ask your inbox a question in plain English, or ask it what to do first.<br>
+  ContextMail finds the real requests hidden in emails, ranks them with <b>reasons you can see</b>,<br>
+  and answers questions with <b>citations to the exact emails</b> they came from.
+</p>
 
-Built on the public [Enron email dataset](https://www.kaggle.com/datasets/wcukierski/enron-email-dataset), viewed from the mailbox of one employee (John Arnold).
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white" alt="Python 3.11+">
+  <img src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/LLM-Groq-F55036" alt="LLM: Groq">
+  <img src="https://img.shields.io/badge/Vector%20DB-ChromaDB-6E40C9" alt="Vector DB: ChromaDB">
+  <img src="https://img.shields.io/badge/Retrieval-BM25%20%2B%20Semantic-1E5B45" alt="Retrieval: BM25 + Semantic">
+  <img src="https://img.shields.io/badge/Reranker-Cross--encoder-2F5F8A" alt="Reranker: Cross-encoder">
+  <img src="https://img.shields.io/badge/nDCG%405-0.835-D9542B" alt="nDCG@5: 0.835">
+  <img src="https://img.shields.io/badge/Dataset-Enron-555555" alt="Dataset: Enron">
+</p>
 
-![Action Center](docs/screenshots/action-center.png)
+<p align="center">
+  <img src="docs/screenshots/action-center.png" alt="ContextMail Action Center" width="100%">
+</p>
 
 ---
+
+## Highlights
+
+- **Tasks, not just emails.** An LLM extracts the actual requests from each email; the code then verifies every task against the email text and drops anything it cannot find.
+- **Explainable priorities.** No High/Medium/Low labels. Each task is ranked by deadline, urgency, recency and email type, and shows the reasons and the evidence quote.
+- **Grounded answers.** Hybrid retrieval (semantic + BM25) with cross-encoder reranking; every answer cites its source emails, and weak matches are flagged.
+- **Measured, not assumed.** Evaluated on held-out questions: nDCG@5 **0.704 → 0.835**, MRR **1.0**, precision **0.48 → 0.81**.
+- **Built on public data.** The Enron email dataset, viewed from one employee's mailbox. A Gmail loader is designed to plug into the same pipeline.
 
 ## Features
 
