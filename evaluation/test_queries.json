@@ -1,0 +1,23 @@
+[
+  {"id": "q01", "set": "tuning",   "query": "Which emails require urgent action regarding the FERC strategy?"},
+  {"id": "q02", "set": "tuning",   "query": "What was discussed about the California power market?"},
+  {"id": "q03", "set": "tuning",   "query": "What did Jeff Dasovich send about California?"},
+  {"id": "q04", "set": "tuning",   "query": "What notices did Transwestern Pipeline post?"},
+  {"id": "q05", "set": "tuning",   "query": "What were the action items from the Accenture meeting?"},
+  {"id": "q06", "set": "tuning",   "query": "What did the emails say about the company's cricket tournament?", "expect_no_answer": true},
+
+  {"id": "q07", "set": "held_out", "query": "What is DealBench and what was discussed about it?"},
+  {"id": "q08", "set": "held_out", "query": "What was the Zero Option discussed with Accenture?"},
+  {"id": "q09", "set": "held_out", "query": "How did Enron respond to San Diego's request for gas price caps?"},
+  {"id": "q10", "set": "held_out", "query": "What did the PIRA study say about California and Southwest gas pipelines?"},
+  {"id": "q11", "set": "held_out", "query": "Which emails discuss a natural gas deal in California?"},
+  {"id": "q12", "set": "held_out", "query": "What performance objectives needed final sign off?"},
+  {"id": "q13", "set": "held_out", "query": "What was planned for the risk management simulation meeting?"},
+  {"id": "q14", "set": "held_out", "query": "What did Reliant write in its letter to Governor Davis?"},
+  {"id": "q15", "set": "held_out", "query": "What is the super peak product the ISO is considering?"},
+  {"id": "q16", "set": "held_out", "query": "Who was invited to the Yahoo Sports tournament pick'em?"},
+  {"id": "q17", "set": "held_out", "query": "What was on the agenda for the CAISO CMR stakeholder meeting?"},
+  {"id": "q18", "set": "held_out", "query": "Which emails ask for a reply or confirmation by a deadline?"},
+  {"id": "q19", "set": "held_out", "query": "What was the great news about the FERC order?"},
+  {"id": "q20", "set": "held_out", "query": "What did the emails say about the annual chess championship?", "expect_no_answer": true}
+]

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- ContextMail mark: an envelope drawn as a "C" (for Context),
+       left open on the right, with a priority dot where it opens. -->
+  <path d="M46 14 H18 a8 8 0 0 0 -8 8 v20 a8 8 0 0 0 8 8 H46" stroke="#f3efe6" stroke-width="5" stroke-linecap="round"/>
+  <path d="M17 24 L30 33 L43 24" stroke="#f3efe6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="50" cy="32" r="5.5" fill="#e2603a"/>
+</svg>

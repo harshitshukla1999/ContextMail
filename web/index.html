@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ContextMail</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="logo.svg" alt="ContextMail logo" class="logo">
+        <div>
+          <div class="brand-name">ContextMail</div>
+          <div class="brand-sub">Inbox, prioritised</div>
+        </div>
+      </div>
+
+      <nav class="nav" role="tablist">
+        <div class="nav-label">Workspace</div>
+        <button class="tab active" data-view="actions" role="tab">
+          <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Action Center</span>
+          <span class="count" id="count-tasks"></span>
+        </button>
+        <button class="tab" data-view="search" role="tab">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <span>Search &amp; Ask</span>
+        </button>
+        <button class="tab" data-view="emails" role="tab">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          <span>Email Intelligence</span>
+          <span class="count" id="count-emails"></span>
+        </button>
+        <div class="nav-label">Insights</div>
+        <button class="tab" data-view="evaluation" role="tab">
+          <svg viewBox="0 0 24 24"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>
+          <span>Evaluation</span>
+        </button>
+      </nav>
+
+      <div class="index-status">
+        <div class="nav-label">Index</div>
+        <div class="stat-row"><span>Emails indexed</span><b id="stat-emails">–</b></div>
+        <div class="stat-row"><span>Chunks in vector store</span><b id="stat-chunks">–</b></div>
+        <div class="stat-row"><span>Emails analysed by LLM</span><b id="stat-analysed">–</b></div>
+        <div class="stat-row"><span>Open tasks</span><b id="stat-tasks">–</b></div>
+      </div>
+
+      <div class="sidebar-foot">
+        <div class="mailbox">
+          <div class="avatar">JA</div>
+          <div>
+            <div class="mailbox-name">John Arnold</div>
+            <div class="mailbox-sub">Mailbox: arnold-j · Enron</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <!-- ACTION CENTER -->
+      <section id="view-actions" class="view active">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Action Center</div>
+            <h1>What to handle first</h1>
+            <p class="muted" id="actions-meta">Loading tasks…</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="owner-only">
+            <span class="track"><span class="thumb"></span></span>
+            <span>Only tasks clearly mine</span>
+          </label>
+        </div>
+        <div id="task-kpis" class="kpis"></div>
+        <div id="task-list" class="stack"></div>
+      </section>
+
+      <!-- SEARCH & ASK -->
+      <section id="view-search" class="view">
+        <div class="hero">
+          <div class="eyebrow">Search &amp; Ask</div>
+          <h1>Ask your inbox anything</h1>
+          <p>Hybrid retrieval (semantic + BM25), cross-encoder reranking and grounded answers that cite their sources.</p>
+          <form id="search-form" class="search-bar">
+            <svg viewBox="0 0 24 24" class="search-icon"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <input id="search-input" type="text" placeholder="e.g. What were the action items from the Accenture meeting?" autocomplete="off" required minlength="2">
+            <button type="submit" class="primary">Ask</button>
+          </form>
+          <div class="examples" id="examples"></div>
+        </div>
+        <div id="search-result"></div>
+      </section>
+
+      <!-- EMAIL INTELLIGENCE -->
+      <section id="view-emails" class="view">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Email Intelligence</div>
+            <h1>What each email asks for</h1>
+            <p class="muted">LLM-extracted summaries and tasks, each grounded in a quote from the email.</p>
+          </div>
+        </div>
+        <div class="split">
+          <aside class="email-list-panel">
+            <div class="filters">
+              <div class="input-icon">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+                <input id="email-filter" type="text" placeholder="Filter by subject, sender, summary">
+              </div>
+              <div class="filter-row">
+                <select id="type-filter">
+                  <option value="">All types</option>
+                  <option>request</option><option>meeting</option><option>discussion</option>
+                  <option>fyi</option><option>personal</option><option>newsletter</option>
+                  <option>marketing</option><option>automated</option><option>misdirected</option><option>other</option>
+                </select>
+                <label class="switch small">
+                  <input type="checkbox" id="tasks-only">
+                  <span class="track"><span class="thumb"></span></span>
+                  <span>With tasks</span>
+                </label>
+              </div>
+              <p class="muted small" id="email-count"></p>
+            </div>
+            <div id="email-list" class="email-list"></div>
+          </aside>
+          <article id="email-detail" class="email-detail">
+            <div class="empty">
+              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+              <p>Select an email to see its summary, extracted tasks and evidence.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- EVALUATION -->
+      <section id="view-evaluation" class="view">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Evaluation</div>
+            <h1>Retrieval quality, measured</h1>
+            <p class="muted" id="eval-intro">Loading…</p>
+          </div>
+        </div>
+        <div id="eval-content" class="stack"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
